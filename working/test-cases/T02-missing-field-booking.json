@@ -1,0 +1,12 @@
+{
+  "fixture_label": "Synthetic Test Case T02b — Partial missing fields (no silent defaults)",
+  "mode": "catalog",
+  "input": {
+    "service_id": "SERVICE-0002",
+    "name": "Sample B",
+    "duration_min": "",
+    "price": "",
+    "available_slot": "",
+    "confirm_synthetic": true
+  }
+}

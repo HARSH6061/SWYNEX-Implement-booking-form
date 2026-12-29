@@ -1,0 +1,12 @@
+{
+  "fixture_label": "Synthetic Test Case T03 — Multiple constraint violations",
+  "mode": "schema",
+  "input": {
+    "service_id": "BAD_ID",
+    "name": "X",
+    "duration_min": "-15",
+    "price": "-75",
+    "available_slot": "25:99",
+    "confirm_synthetic": true
+  }
+}

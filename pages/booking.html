@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Booking Form | Swynex Task 02 (Synthetic Data)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M9 17l4.5 4.5L23 11' stroke='%23ffffff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="synthetic-banner" role="region" aria-label="Synthetic data notice">
+    <div class="container synthetic-banner__inner">
+      <span>
+        <span class="synthetic-badge">Synthetic Practice Data</span>
+        Swynex Web Development Internship — Curriculum V2 / Task 02 (Simulated Booking Form, No Real Clients)
+      </span>
+      <span id="booking-source-label">Baseline: input/mock-input.json (24 records)</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div>
+        <h1 class="site-title">Service Booking Form</h1>
+        <p class="site-subtitle">Validate booking inputs across all 5 documented fields with actionable error guidance.</p>
+      </div>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="booking.html" aria-current="page">Booking Form</a>
+        <a class="nav-link" href="index.html">Service Catalog</a>
+        <a class="nav-link" href="service.html?id=SERVICE-0001">Sample Detail</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Reproducible Test Case Runner -->
+    <section class="section-card" aria-labelledby="preset-heading">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-heading" id="preset-heading" style="margin-bottom: 0.25rem;">Reproducible Validation Test Runner</h2>
+          <p class="section-note">Load a synthetic preset case below and click <strong>Validate &amp; Submit Booking</strong> (or auto-run via URL <code>?case=...&amp;submit=1</code>).</p>
+        </div>
+        <div class="mode-badge-wrap">
+          <span class="mode-chip" id="active-mode-chip">Mode: Catalog-Verified</span>
+        </div>
+      </div>
+
+      <div class="preset-bar" role="group" aria-label="Synthetic test case presets">
+        <button type="button" class="btn" id="preset-t01-btn" data-preset="t01">T01: Normal (SERVICE-0001)</button>
+        <button type="button" class="btn" id="preset-t02-empty-btn" data-preset="t02_empty">T02a: Empty Input</button>
+        <button type="button" class="btn" id="preset-t02-missing-btn" data-preset="t02_missing">T02b: Missing Fields</button>
+        <button type="button" class="btn" id="preset-t03-btn" data-preset="t03_violation">T03: Constraint Violations</button>
+        <button type="button" class="btn" id="preset-t04-btn" data-preset="t04_mismatch">T04: Catalog Mismatch</button>
+        <button type="button" class="btn" id="clear-form-btn">Clear Form</button>
+      </div>
+    </section>
+
+    <!-- Validation Summary / Confirmation Region -->
+    <div id="form-feedback-region" aria-live="assertive"></div>
+
+    <!-- Main 2-column Booking Layout -->
+    <div class="booking-layout">
+      <!-- Booking Form Card -->
+      <section class="section-card" aria-labelledby="form-heading">
+        <h2 class="section-heading" id="form-heading">Booking Details (5 Documented Fields)</h2>
+        <p class="section-note" style="margin-bottom: 1rem;">
+          All fields marked <strong>*</strong> are required. Missing fields are never silently replaced with defaults.
+          Currency and timezone are unspecified in the supplied dictionary.
+        </p>
+
+        <!-- Quick Catalog Prefill & Validation Mode -->
+        <div class="prefill-panel">
+          <div class="control-group">
+            <label class="control-label" for="catalog-picker">Quick Prefill from Baseline Catalog (Optional)</label>
+            <select class="control-select" id="catalog-picker">
+              <option value="">— Select a synthetic service to prefill —</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="validation-mode">Validation Mode</label>
+            <select class="control-select" id="validation-mode">
+              <option value="catalog">Catalog-Verified (24 baseline records)</option>
+              <option value="schema">Schema-Only (custom synthetic)</option>
+            </select>
+          </div>
+        </div>
+
+        <form id="booking-form" class="booking-form" novalidate>
+          <!-- Field 1: service_id -->
+          <div class="form-field" id="group-service_id">
+            <div class="label-row">
+              <label class="control-label" for="service_id">
+                <code>service_id</code> <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <span class="unit-tag">Text Key · Pattern: LETTERS-0000</span>
+            </div>
+            <input
+              class="control-input"
+              id="service_id"
+              name="service_id"
+              type="text"
+              list="service-id-list"
+              placeholder="e.g. SERVICE-0001"
+              autocomplete="off"
+              aria-describedby="hint-service_id err-service_id"
+            >
+            <datalist id="service-id-list"></datalist>
+            <p class="field-hint" id="hint-service_id">Synthetic identifier preserved strictly as text (e.g. SERVICE-0001 to SERVICE-0024).</p>
+            <p class="field-error hidden" id="err-service_id" role="alert"></p>
+          </div>
+
+          <!-- Field 2: name -->
+          <div class="form-field" id="group-name">
+            <div class="label-row">
+              <label class="control-label" for="name">
+                <code>name</code> <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <span class="unit-tag">Text · 2–80 characters</span>
+            </div>
+            <input
+              class="control-input"
+              id="name"
+              name="name"
+              type="text"
+              placeholder="e.g. Sample A"
+              autocomplete="off"
+              aria-describedby="hint-name err-name"
+            >
+            <p class="field-hint" id="hint-name">Fictional service label (Sample A, Sample B, or Sample C in supplied baseline).</p>
+            <p class="field-error hidden" id="err-name" role="alert"></p>
+          </div>
+
+          <!-- Row: duration_min & price -->
+          <div class="form-row-2">
+            <!-- Field 3: duration_min -->
+            <div class="form-field" id="group-duration_min">
+              <div class="label-row">
+                <label class="control-label" for="duration_min">
+                  <code>duration_min</code> <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <span class="unit-tag">Minutes · Integer 1–480</span>
+              </div>
+              <input
+                class="control-input"
+                id="duration_min"
+                name="duration_min"
+                type="text"
+                inputmode="numeric"
+                placeholder="e.g. 84"
+                autocomplete="off"
+                aria-describedby="hint-duration_min err-duration_min"
+              >
+              <p class="field-hint" id="hint-duration_min">Whole minutes only (&gt; 0). Do not include "min".</p>
+              <p class="field-error hidden" id="err-duration_min" role="alert"></p>
+            </div>
+
+            <!-- Field 4: price -->
+            <div class="form-field" id="group-price">
+              <div class="label-row">
+                <label class="control-label" for="price">
+                  <code>price</code> <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <span class="unit-tag">Currency unspecified · &gt;= 0</span>
+              </div>
+              <input
+                class="control-input"
+                id="price"
+                name="price"
+                type="text"
+                inputmode="decimal"
+                placeholder="e.g. 306"
+                autocomplete="off"
+                aria-describedby="hint-price err-price"
+              >
+              <p class="field-hint" id="hint-price">Numbers only, max 2 decimals. No currency symbol invented.</p>
+              <p class="field-error hidden" id="err-price" role="alert"></p>
+            </div>
+          </div>
+
+          <!-- Field 5: available_slot -->
+          <div class="form-field" id="group-available_slot">
+            <div class="label-row">
+              <label class="control-label" for="available_slot">
+                <code>available_slot</code> <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <span class="unit-tag">24h HH:MM · Timezone unspecified</span>
+            </div>
+            <input
+              class="control-input"
+              id="available_slot"
+              name="available_slot"
+              type="text"
+              placeholder="e.g. 11:00"
+              autocomplete="off"
+              aria-describedby="hint-available_slot err-available_slot"
+            >
+            <p class="field-hint" id="hint-available_slot">Strict 24-hour time (00:00–23:59). Baseline slots: 09:00, 11:00, 15:30.</p>
+            <p class="field-error hidden" id="err-available_slot" role="alert"></p>
+          </div>
+
+          <!-- Synthetic confirmation checkbox -->
+          <div class="form-field" id="group-confirm_synthetic">
+            <div class="checkbox-row">
+              <input
+                id="confirm_synthetic"
+                name="confirm_synthetic"
+                type="checkbox"
+                aria-describedby="err-confirm_synthetic"
+              >
+              <label for="confirm_synthetic">
+                I understand this is a simulated booking form using <strong>synthetic practice data only</strong> (no real client details, payment, or server booking). <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+            </div>
+            <p class="field-error hidden" id="err-confirm_synthetic" role="alert"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-booking-btn">
+              Validate &amp; Submit Booking
+            </button>
+            <button type="button" class="btn" id="reset-booking-btn">
+              Reset Form
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Live Inspection & Simulated Bookings Sidebar -->
+      <aside class="booking-sidebar" aria-label="Validation status and baseline preview">
+        <section class="section-card" aria-labelledby="checklist-heading">
+          <h2 class="section-heading" id="checklist-heading">Live Field Validation Status</h2>
+          <ul class="status-checklist" id="validation-checklist">
+            <li class="checklist-item" data-check="service_id">
+              <code>service_id</code>
+              <span class="status-pill status-pill--idle">Pending</span>
+            </li>
+            <li class="checklist-item" data-check="name">
+              <code>name</code>
+              <span class="status-pill status-pill--idle">Pending</span>
+            </li>
+            <li class="checklist-item" data-check="duration_min">
+              <code>duration_min</code>
+              <span class="status-pill status-pill--idle">Pending</span>
+            </li>
+            <li class="checklist-item" data-check="price">
+              <code>price</code>
+              <span class="status-pill status-pill--idle">Pending</span>
+            </li>
+            <li class="checklist-item" data-check="available_slot">
+              <code>available_slot</code>
+              <span class="status-pill status-pill--idle">Pending</span>
+            </li>
+            <li class="checklist-item" data-check="confirm_synthetic">
+              <code>confirm_synthetic</code>
+              <span class="status-pill status-pill--idle">Pending</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section-card" aria-labelledby="baseline-preview-heading">
+          <h2 class="section-heading" id="baseline-preview-heading">Catalog Record Comparison</h2>
+          <div id="baseline-preview">
+            <p class="section-note">Enter or select a valid <code>service_id</code> (e.g. <code>SERVICE-0001</code>) to compare your form inputs against the Task 01 baseline record.</p>
+          </div>
+        </section>
+
+        <section class="section-card" aria-labelledby="session-bookings-heading">
+          <div class="section-header-row" style="margin-bottom: 0.5rem;">
+            <h2 class="section-heading" id="session-bookings-heading" style="margin-bottom: 0;">Session Simulated Bookings</h2>
+            <span class="count-pill" id="bookings-count-pill">0</span>
+          </div>
+          <p class="section-note" style="margin-bottom: 0.75rem;">
+            Stored in memory only for duplicate-slot conflict testing. Cleared when you reload or click clear.
+          </p>
+          <div id="bookings-log-container">
+            <p class="empty-inline">No simulated bookings submitted yet in this session.</p>
+          </div>
+          <button type="button" class="btn hidden" id="clear-bookings-btn" style="margin-top: 0.75rem; width: 100%;">
+            Clear Simulated Bookings
+          </button>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Swynex Technologies — Web Development Internship (Curriculum V2 / Task 02). Synthetic practice data only.</span>
+      <span>Built from Task 01 baseline: <a href="index.html">Service Catalog</a> · <a href="service.html?id=SERVICE-0001">Detail View</a></span>
+    </div>
+  </footer>
+
+  <script src="validator.js"></script>
+  <script src="booking-validator.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>

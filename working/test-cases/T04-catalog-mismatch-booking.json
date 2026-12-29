@@ -1,0 +1,12 @@
+{
+  "fixture_label": "Synthetic Test Case T04 — Catalog parity mismatch against SERVICE-0001",
+  "mode": "catalog",
+  "input": {
+    "service_id": "SERVICE-0001",
+    "name": "Sample C",
+    "duration_min": "60",
+    "price": "199",
+    "available_slot": "15:30",
+    "confirm_synthetic": true
+  }
+}

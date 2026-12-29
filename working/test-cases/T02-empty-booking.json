@@ -1,0 +1,12 @@
+{
+  "fixture_label": "Synthetic Test Case T02a — Empty booking submission",
+  "mode": "catalog",
+  "input": {
+    "service_id": "",
+    "name": "",
+    "duration_min": "",
+    "price": "",
+    "available_slot": "",
+    "confirm_synthetic": false
+  }
+}

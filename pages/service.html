@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Detail | Swynex Task 02 Baseline (Synthetic Data)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M9 17l4.5 4.5L23 11' stroke='%23ffffff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="synthetic-banner" role="region" aria-label="Synthetic data notice">
+    <div class="container synthetic-banner__inner">
+      <span>
+        <span class="synthetic-badge">Synthetic Practice Data</span>
+        Swynex Web Development Internship — Curriculum V2 / Task 02 (Baseline Detail View)
+      </span>
+      <span id="detail-source-label">Source: input/mock-input.json</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div>
+        <h1 class="site-title" id="detail-page-title">Service Details</h1>
+        <p class="site-subtitle">Inspect baseline service specifications and open the validated booking form.</p>
+      </div>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="booking.html">Booking Form</a>
+        <a class="nav-link" href="index.html">Service Catalog</a>
+        <a class="nav-link" href="service.html?id=SERVICE-0001" aria-current="page">Service Detail</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div id="detail-error" class="hidden"></div>
+
+    <div id="detail-content" class="detail-grid hidden">
+      <section class="section-card" aria-labelledby="specs-heading">
+        <div class="service-card__header">
+          <span class="service-id" id="detail-service-id">SERVICE-0001</span>
+          <span class="slot-pill" id="detail-slot-pill">11:00 (24h)</span>
+        </div>
+        <h2 class="section-heading" id="specs-heading" style="margin-top: 0.75rem;">Service Specifications</h2>
+
+        <dl class="detail-list">
+          <dt>service_id</dt>
+          <dd id="spec-id">—</dd>
+
+          <dt>name</dt>
+          <dd id="spec-name">—</dd>
+
+          <dt>duration_min</dt>
+          <dd id="spec-duration">—</dd>
+
+          <dt>price</dt>
+          <dd id="spec-price">—</dd>
+
+          <dt>available_slot</dt>
+          <dd id="spec-slot">—</dd>
+
+          <dt>Data Origin</dt>
+          <dd>Fictional / synthetic practice record (no real client)</dd>
+        </dl>
+      </section>
+
+      <section class="section-card" aria-labelledby="booking-heading">
+        <h2 class="section-heading" id="booking-heading">Continue to Validated Booking Form</h2>
+        <p>
+          In Task 02, booking submission moved to the dedicated validated booking form with full field-level checks,
+          actionable error messages, catalog parity verification, and duplicate-slot conflict detection.
+        </p>
+        <p style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <a class="btn btn-primary" id="open-booking-link" href="booking.html?id=SERVICE-0001">
+            Open Booking Form (Prefilled)
+          </a>
+          <a class="btn" href="index.html">Back to Catalog</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Swynex Technologies — Web Development Internship (Task 02). Synthetic data only.</span>
+      <a href="booking.html">Open Booking Form</a>
+    </div>
+  </footer>
+
+  <script src="validator.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const {
+        EMBEDDED_FIXTURES,
+        validateRecords,
+        formatDuration,
+        formatPrice,
+        formatSlot,
+        formatName
+      } = window.SwynexServices;
+
+      const params = new URLSearchParams(window.location.search);
+      const targetId = (params.get('id') || 'SERVICE-0001').trim();
+      const datasetKey = params.get('dataset') && EMBEDDED_FIXTURES[params.get('dataset')]
+        ? params.get('dataset')
+        : 't01';
+
+      const fixture = EMBEDDED_FIXTURES[datasetKey];
+      document.getElementById('detail-source-label').textContent = `Source: ${fixture.source}`;
+
+      const validation = validateRecords(fixture.records);
+      const match = validation.acceptedRecords.find((r) => r.service_id === targetId);
+
+      const errorBox = document.getElementById('detail-error');
+      const contentBox = document.getElementById('detail-content');
+
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderVal(fmt) {
+        return fmt.isMissing
+          ? `<span class="missing-badge">Warning: ${escapeHtml(fmt.text)}</span>`
+          : escapeHtml(fmt.text);
+      }
+
+      if (!match) {
+        errorBox.classList.remove('hidden');
+        errorBox.innerHTML = `
+          <div class="alert-panel alert-panel--error" role="alert">
+            <h2 class="alert-title">Error: Service not found or rejected</h2>
+            <p>
+              Could not load service <strong>${escapeHtml(targetId || '(missing id parameter)')}</strong>
+              from <code>${escapeHtml(fixture.source)}</code>.
+            </p>
+            <p><a class="btn" href="index.html">Back to Service Catalog</a></p>
+          </div>
+        `;
+        return;
+      }
+
+      contentBox.classList.remove('hidden');
+      const nameFmt = formatName(match.name);
+      const durFmt = formatDuration(match.duration_min);
+      const priceFmt = formatPrice(match.price);
+      const slotFmt = formatSlot(match.available_slot);
+
+      document.getElementById('detail-page-title').textContent = `Service ${match.service_id}`;
+      document.getElementById('detail-service-id').textContent = match.service_id;
+      document.getElementById('detail-slot-pill').innerHTML = renderVal(slotFmt);
+      document.getElementById('spec-id').textContent = match.service_id;
+      document.getElementById('spec-name').innerHTML = renderVal(nameFmt);
+      document.getElementById('spec-duration').innerHTML = renderVal(durFmt);
+      document.getElementById('spec-price').innerHTML = renderVal(priceFmt);
+      document.getElementById('spec-slot').innerHTML = renderVal(slotFmt);
+      document.getElementById('open-booking-link').href = `booking.html?id=${encodeURIComponent(match.service_id)}`;
+    })();
+  </script>
+</body>
+</html>

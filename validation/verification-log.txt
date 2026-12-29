@@ -1,0 +1,17 @@
+Swynex Curriculum V2 / Task 02 — Headless Browser Verification Log
+Timestamp: 2026-12-29T07:17:40.425Z
+Browser: msedge.exe
+Server: http://127.0.0.1:51340
+
+[PASS] T01-normal-booking (1280x900) | scroll=1265/1280px | invalid=0 | bookings=1 | saved=T01-normal-booking.png
+[PASS] T02a-empty-submission (1280x900) | scroll=1265/1280px | invalid=6 | bookings=0 | saved=T02a-empty-submission.png
+[PASS] T02b-missing-fields (1280x900) | scroll=1265/1280px | invalid=3 | bookings=0 | saved=T02b-missing-fields.png
+[PASS] T03-constraint-violations (1280x900) | scroll=1265/1280px | invalid=5 | bookings=0 | saved=T03-constraint-violations.png
+[PASS] T04-catalog-mismatch (1280x900) | scroll=1265/1280px | invalid=4 | bookings=0 | saved=T04-catalog-mismatch.png
+[PASS] T05-mobile-375px (375x812) | scroll=375/375px | invalid=0 | bookings=0 | saved=T05-mobile-375px.png
+[PASS] T05-tablet-768px (768x1024) | scroll=753/768px | invalid=0 | bookings=0 | saved=T05-tablet-768px.png
+[PASS] T06-duplicate-slot-conflict (1280x900) | scroll=1265/1280px | invalid=1 | bookings=1 | saved=T06-duplicate-slot-conflict.png
+
+Console errors: 0
+Page runtime errors: 0
+Total browser checks passed: 8/8
