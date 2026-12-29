@@ -1,5 +1,7 @@
 # Swynex Web Development Internship — Task 02: Implement Booking Form
 
+> **Live Demo (GitHub Pages):** https://harsh6061.github.io/SWYNEX-Implement-booking-form/pages/booking.html  
+> **Submission Checklist:** [`SUBMISSION-CHECKLIST.md`](SUBMISSION-CHECKLIST.md)  
 > **Preceding Task Baseline:** [`HARSH6061/SWYNEX-Build-responsive-pages`](https://github.com/HARSH6061/SWYNEX-Build-responsive-pages) (Task 01)  
 > **Synthetic Practice Data Notice:** This repository is a simulated service booking website project created for Swynex Technologies Curriculum V2 / Task 02. All 24 service records and all test fixtures are **fictional / synthetic**. No real clients, accounts, credentials, emails, payments, or production systems are used.
 
